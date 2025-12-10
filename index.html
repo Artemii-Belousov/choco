@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ШокоЯгода — Шоколадные букеты с клубникой</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== Базовые стили ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #fff9f9, #ffffff);
+            color: #5a2d2d;
+            line-height: 1.6;
+        }
+
+        /* ===== Блок header ===== */
+        .header {
+            background: linear-gradient(135deg, #d42d7a, #a61c55);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header__logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header__tagline {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .btn--gold {
+            background: #c19a6b;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(193, 154, 107, 0.4);
+            font-family: Georgia, serif;
+            transition: background 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn--gold:hover {
+            background: #a67c52;
+        }
+
+        /* ===== Блок hero ===== */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1600271886742-f049cd55a5d1?auto=format&fit=crop&w=1200&h=400&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            background-blend-mode: overlay;
+            background-color: rgba(166, 28, 85, 0.7);
+        }
+
+        .hero__title {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero__text {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.15rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d42d7a;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #a61c55;
+        }
+
+        /* ===== Общие стили разделов ===== */
+        .section {
+            padding: 3rem 1rem;
+        }
+
+        .section__title {
+            text-align: center;
+            font-size: 2rem;
+            color: #a61c55;
+            margin-bottom: 2rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ===== Блок features ===== */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(166, 28, 85, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card__icon {
+            font-size: 2.2rem;
+            color: #d42d7a;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card__title {
+            color: #a61c55;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== Слайдер букетов ===== */
+        .bouquets {
+            background: #fff5f7;
+        }
+
+        .bouquet-slider {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .bouquet-slider__container {
+            display: flex;
+            gap: 2rem;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+        }
+
+        .bouquet-slider__container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .bouquet-slider__item {
+            flex: 0 0 auto;
+            width: 260px;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            scroll-snap-align: start;
+        }
+
+        .bouquet-item__img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .bouquet-info {
+            padding: 1rem;
+        }
+
+        .bouquet-info__title {
+            color: #a61c55;
+            margin-bottom: 0.5rem;
+        }
+
+        .bouquet-slider__nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #a61c55;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .bouquet-slider__nav:hover {
+            background: white;
+            color: #d42d7a;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .bouquet-slider__nav--prev {
+            left: 0;
+        }
+
+        .bouquet-slider__nav--next {
+            right: 0;
+        }
+
+        /* ===== Доставка ===== */
+        .delivery {
+            text-align: center;
+        }
+
+        .delivery__text {
+            max-width: 700px;
+            margin: 0 auto 1rem;
+        }
+
+        /* ===== Отзывы ===== */
+        .testimonials {
+            background: #fdf7fa;
+        }
+
+        .testimonial-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .testimonial__text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial__author {
+            font-weight: 600;
+            color: #a61c55;
+        }
+
+        /* ===== Контакты ===== */
+        .contact {
+            text-align: center;
+        }
+
+        .contact__phone,
+        .contact__email {
+            margin: 0.5rem 0;
+        }
+
+        .social-icons {
+            margin: 1.5rem 0;
+        }
+
+        .social-icons__link {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            color: #a61c55;
+            transition: color 0.3s;
+        }
+
+        .social-icons__link:hover {
+            color: #d42d7a;
+        }
+
+        /* ===== Модальное окно ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal__content {
+            background: #fff9f4;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(93, 64, 55, 0.25);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            border: 2px solid #e6c7b3;
+            font-family: Georgia, serif;
+            color: #5d4037;
+        }
+
+        .modal__close {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            font-size: 28px;
+            color: #a67c52;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modal__title {
+            text-align: center;
+            color: #8b5e3c;
+            margin: 0 0 25px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group__label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #7a5445;
+        }
+
+        .form-group__input,
+        .form-group__textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d4b9a8;
+            border-radius: 12px;
+            background: #fffdf9;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-group__textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form__submit {
+            width: 100%;
+            padding: 14px;
+            background: #c19a6b;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form__submit:hover {
+            background: #a67c52;
+        }
+
+        /* ===== Футер ===== */
+        .footer {
+            background: #5a2d2d;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== Адаптивность ===== */
+        @media (max-width: 768px) {
+            .header__logo {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+            }
+
+            .hero__title {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .section__title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card,
+            .testimonial {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .bouquet-slider {
+                padding: 0 1rem;
+            }
+
+            .bouquet-slider__item {
+                width: 280px;
+            }
+
+            .bouquet-slider__nav {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .btn,
+            .btn--gold {
+                font-size: 1rem;
+                padding: 10px 24px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .header__logo {
+                font-size: 1.8rem;
+            }
+
+            .hero__title {
+                font-size: 1.8rem;
+            }
+
+            .bouquet-slider__item {
+                width: 260px;
+            }
+        }
+
+        @media (min-width: 414px) and (max-width: 430px) {
+            .feature-card {
+                width: calc(50% - 1rem);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header__logo">ШокоЯгода</div>
+        <div class="header__tagline">Эмоции, упакованные в шоколад и клубнику 🍓</div>
+        <button id="chocoOpenBtn" class="btn--gold">Заказать сейчас</button>
+    </header>
+
+    <!-- Модальное окно -->
+    <div id="chocoModal" class="modal">
+        <div class="modal__content">
+            <button id="chocoCloseBtn" class="modal__close">&times;</button>
+            <h2 class="modal__title">Оформить заказ 💌</h2>
+            <form id="chocoOrderForm" class="modal__form">
+                <div class="form-group">
+                    <label for="chocoName" class="form-group__label">Ваше имя</label>
+                    <input type="text" id="chocoName" name="name" required class="form-group__input">
+                </div>
+                <div class="form-group">
+                    <label for="chocoContact" class="form-group__label">Телефон или email</label>
+                    <input type="text" id="chocoContact" name="contact" required
+                        placeholder="+7 (963) 036-89-33 или example@mail.ru" class="form-group__input">
+                </div>
+                <div class="form-group">
+                    <label for="chocoMessage" class="form-group__label">Комментарий (дата, вид букета и т.д.)</label>
+                    <textarea id="chocoMessage" name="message"
+                        placeholder="Например: хочу сердце из шоколада на 14 февраля..."
+                        class="form-group__textarea"></textarea>
+                </div>
+                <button type="submit" class="form__submit">Отправить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Герой -->
+    <section class="hero">
+        <h2 class="hero__title">Подарок, который тает во рту и в сердце ❤️</h2>
+        <p class="hero__text">Ручная работа, свежайшие ягоды и премиальный шоколад — всё для того, чтобы ваш подарок
+            запомнился надолго.</p>
+        <!-- <a href="tel:+79630368933" class="btn">Сделать заказ</a> -->
+    </section>
+
+    <!-- Почему выбирают нас -->
+    <section class="section">
+        <h2 class="section__title">Почему выбирают нас?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-seedling feature-card__icon"></i>
+                <h3 class="feature-card__title">Свежая клубника</h3>
+                <p>Только отборная клубника с фермерских хозяйств.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chocolate-bar feature-card__icon"></i>
+                <h3 class="feature-card__title">Премиум-шоколад</h3>
+                <p>Бельгийский и французский шоколад без пальмового масла.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-gift feature-card__icon"></i>
+                <h3 class="feature-card__title">Уникальный дизайн</h3>
+                <p>Каждый букет — авторская работа наших флористов.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-truck-fast feature-card__icon"></i>
+                <h3 class="feature-card__title">Доставка в день заказа</h3>
+                <p>Быстро, аккуратно и вовремя — даже в праздник!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайдер букетов (бесконечный) -->
+    <section class="section bouquets">
+        <h2 class="section__title">Наши букеты</h2>
+        <div class="bouquet-slider">
+            <button class="bouquet-slider__nav bouquet-slider__nav--prev" aria-label="Предыдущий букет">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="bouquet-slider__container" id="bouquetSliderContainer">
+                <!-- Клон последнего слайда -->
+                <div class="bouquet-slider__item">
+                    <img src="photo/photo_2.jpg" alt="Люкс" class="bouquet-item__img">
+                    <div class="bouquet-info">
+                        <h3 class="bouquet-info__title">Люкс</h3>
+                        <p>Золотой шоколад, съедобные бусины, кристаллы сахара.</p>
+                    </div>
+                </div>
+
+                <!-- Оригинальные слайды -->
+                <div class="bouquet-slider__item">
+                    <img src="photo/photo_2.jpg" alt="Классика" class="bouquet-item__img">
+                    <div class="bouquet-info">
+                        <h3 class="bouquet-info__title">Классика</h3>
+                        <p>Клубника в тёмном шоколаде на элегантной вазе.</p>
+                    </div>
+                </div>
+                <div class="bouquet-slider__item">
+                    <img src="photo/photo_2.jpg" alt="Романтика" class="bouquet-item__img">
+                    <div class="bouquet-info">
+                        <h3 class="bouquet-info__title">Романтика</h3>
+                        <p>Белый шоколад, золотая посыпка, розовая упаковка.</p>
+                    </div>
+                </div>
+                <div class="bouquet-slider__item">
+                    <img src="photo/photo_2.jpg" alt="Премиум" class="bouquet-item__img">
+                    <div class="bouquet-info">
+                        <h3 class="bouquet-info__title">Премиум</h3>
+                        <p>Сочетание трёх видов шоколада, фисташки, розы.</p>
+                    </div>
+                </div>
+                <div class="bouquet-slider__item">
+                    <img src="photo/photo_2.jpg" alt="Люкс" class="bouquet-item__img">
+                    <div class="bouquet-info">
+                        <h3 class="bouquet-info__title">Люкс</h3>
+                        <p>Золотой шоколад, съедобные бусины, кристаллы сахара.</p>
+                    </div>
+                </div>
+
+                <!-- Клон первого слайда -->
+                <div class="bouquet-slider__item">
+                    <img src="photo/photo_2.jpg" alt="Классика" class="bouquet-item__img">
+                    <div class="bouquet-info">
+                        <h3 class="bouquet-info__title">Классика</h3>
+                        <p>Клубника в тёмном шоколаде на элегантной вазе.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="bouquet-slider__nav bouquet-slider__nav--next" aria-label="Следующий букет">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Доставка -->
+    <section class="section delivery">
+        <h2 class="section__title">Упаковка и доставка</h2>
+        <p class="delivery__text">Каждый букет упаковывается в экологичную коробку с лентой и сопроводительной
+            открыткой. Доставляем по городу в течение 2–3 часов после заказа. Возможна доставка в другие регионы при
+            заказе до 12:00!</p>
+        <p class="delivery__text">🎁 <strong>Бесплатная доставка</strong> при заказе от 2500 ₽!</p>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section testimonials">
+        <h2 class="section__title">Отзывы наших клиентов</h2>
+        <div class="testimonial-list">
+            <div class="testimonial">
+                <p class="testimonial__text">«Заказала букет на День рождения подруги — она в восторге! Клубника
+                    невероятно вкусная, выглядит как произведение искусства!»</p>
+                <div class="testimonial__author">— Анна, Сан-Фаранциско</div>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial__text">«Муж сделал мне сюрприз — такой букет простоял у меня на столе два дня
+                    (потому что не хотелось есть!). А потом... съели за 10 минут!»</p>
+                <div class="testimonial__author">— Ольга, Екатеринбург</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section contact">
+        <h2 class="section__title">Свяжитесь с нами</h2>
+        <p>Готовы удивить близкого человека? Позвоните, напишите или закажите онлайн!</p>
+        <p class="contact__phone"><i class="fas fa-phone"></i> +7 (963) 036-89-33</p>
+        <p class="contact__email"><i class="fas fa-envelope"></i> best-chocolate@chocolate.ru</p>
+        <div class="social-icons">
+            <a href="https://wa.me/79630368933" class="social-icons__link" target="_blank" aria-label="WhatsApp"><i
+                    class="fab fa-whatsapp"></i></a>
+            <a href="https://t.me/shokoyagoda" class="social-icons__link" target="_blank" aria-label="Telegram"><i
+                    class="fab fa-telegram"></i></a>
+            <a href="https://instagram.com/shokoyagoda" class="social-icons__link" target="_blank"
+                aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <!-- <a href="tel:+79630368933" class="btn">Оставить заявку</a> -->
+    </section>
+
+
+    <!-- Футер -->
+    <footer class="footer">
+        &copy; 2025 ШокоЯгода. Шоколадные букеты с клубникой ручной работы.
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        // Модальное окно
+        (function () {
+            const openBtn = document.getElementById('chocoOpenBtn');
+            const modal = document.getElementById('chocoModal');
+            const closeBtn = document.getElementById('chocoCloseBtn');
+            const form = document.getElementById('chocoOrderForm');
+
+            const openModal = () => {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeModal = () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            };
+
+            if (openBtn) openBtn.addEventListener('click', openModal);
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            if (modal) modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            if (form) form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Спасибо за заказ! 🍫\nМы скоро с вами свяжемся.');
+                closeModal();
+                form.reset();
+            });
+        })();
+
+        // Бесконечный слайдер
+        (function () {
+            const container = document.getElementById('bouquetSliderContainer');
+            const prevBtn = document.querySelector('.bouquet-slider__nav--prev');
+            const nextBtn = document.querySelector('.bouquet-slider__nav--next');
+
+            if (!container || !prevBtn || !nextBtn) return;
+
+            const slides = container.children;
+            if (slides.length < 3) return; // нужно минимум 3 слайда (клон + оригинал + клон)
+
+            let isTransitioning = false;
+
+            const getSlideWidth = () => {
+                const firstReal = slides[1]; // первый оригинальный слайд
+                const gap = parseFloat(getComputedStyle(container).gap) || 0;
+                return firstReal.getBoundingClientRect().width + gap;
+            };
+
+            container.addEventListener('scroll', () => {
+                if (isTransitioning) return;
+
+                const scrollLeft = container.scrollLeft;
+                const containerWidth = container.offsetWidth;
+                const maxScroll = container.scrollWidth - containerWidth;
+
+                // Достигли правого края (клон первого) → перескок к оригиналу
+                if (scrollLeft >= maxScroll - 1) {
+                    isTransitioning = true;
+                    container.scrollTo({
+                        left: containerWidth + getSlideWidth(),
+                        behavior: 'auto'
+                    });
+                    setTimeout(() => isTransitioning = false, 50);
+                }
+                // Достигли левого края (клон последнего) → перескок к оригиналу
+                if (scrollLeft <= 1) {
+                    isTransitioning = true;
+                    const step = getSlideWidth();
+                    const lastRealPos = (slides.length - 3) * step; // позиция последнего оригинала
+                    container.scrollTo({
+                        left: lastRealPos,
+                        behavior: 'auto'
+                    });
+                    setTimeout(() => isTransitioning = false, 50);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (isTransitioning) return;
+                const step = getSlideWidth();
+                const currentScroll = container.scrollLeft;
+                const maxScroll = container.scrollWidth - container.offsetWidth;
+
+                if (currentScroll + step >= maxScroll - 10) {
+                    isTransitioning = true;
+                    container.scrollTo({
+                        left: currentScroll + step,
+                        behavior: 'smooth'
+                    });
+                    setTimeout(() => {
+                        container.scrollTo({
+                            left: container.offsetWidth + step,
+                            behavior: 'auto'
+                        });
+                        isTransitioning = false;
+                    }, 400);
+                } else {
+                    container.scrollBy({
+                        left: step,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (isTransitioning) return;
+                const step = getSlideWidth();
+                const currentScroll = container.scrollLeft;
+
+                if (currentScroll <= step + 10) {
+                    isTransitioning = true;
+                    const lastRealPos = (slides.length - 3) * step;
+                    container.scrollTo({
+                        left: lastRealPos,
+                        behavior: 'smooth'
+                    });
+                    setTimeout(() => {
+                        container.scrollTo({
+                            left: lastRealPos - step,
+                            behavior: 'auto'
+                        });
+                        isTransitioning = false;
+                    }, 400);
+                } else {
+                    container.scrollBy({
+                        left: -step,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
